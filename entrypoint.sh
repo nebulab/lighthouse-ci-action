@@ -208,8 +208,16 @@ fi
 
 theme_push_log="$(mktemp)"
 shopify theme push --development --json --path $theme_root > "$theme_push_log" && cat "$theme_push_log"
-preview_url="$(cat "$theme_push_log" | jq -r '.theme.preview_url')"
-preview_id="$(cat "$theme_push_log" | jq -r '.theme.id')"
+# Shopify CLI 5 prints progress events before the result, and names the
+# preview link previewUrl (CLI 3 and 4 called it preview_url).
+push_result="$(jq -cs 'map(select(type == "object" and has("theme"))) | last' "$theme_push_log")"
+preview_url="$(echo "$push_result" | jq -r '.theme.previewUrl // .theme.preview_url // empty')"
+preview_id="$(echo "$push_result" | jq -r '.theme.id // empty')"
+
+if [[ -z "$preview_url" || -z "$preview_id" ]]; then
+  log "Error: could not read the development theme from the output of shopify theme push."
+  exit 1
+fi
 
 step "Configuring Lighthouse CI"
 
