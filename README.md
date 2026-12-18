@@ -1,4 +1,6 @@
-# shopify/lighthouse-ci-action
+# nebulab/lighthouse-ci-action
+
+Nebulab fork of [Shopify/lighthouse-ci-action](https://github.com/Shopify/lighthouse-ci-action): it runs on Node 22 with the latest Shopify CLI, supports the output of Shopify CLI 5 and deletes its development theme at the end of the run. See the [changelog](CHANGELOG.md).
 
 [About this repo](#about-this-repo) | [Usage](#usage) | [Authentication](#authentication) | [Configuration](#configuration)
 
@@ -8,7 +10,7 @@
 
 ## Usage
 
-Add `shopify/lighthouse-ci-action` to the workflow of your Shopify theme.
+Add `nebulab/lighthouse-ci-action` to the workflow of your Shopify theme.
 
 ```yml
 # .github/workflows/lighthouse-ci.yml
@@ -21,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lighthouse
-        uses: shopify/lighthouse-ci-action@v1
+        uses: nebulab/lighthouse-ci-action@v1
         with:
           store: ${{ secrets.SHOP_STORE }}
           client_id: ${{ secrets.SHOP_CLIENT_ID }}
@@ -49,7 +51,7 @@ jobs:
 Tokens are fetched automatically at the start of each action run and are valid for 24 hours — well beyond the duration of a typical run.
 
 ```yml
-- uses: shopify/lighthouse-ci-action@v1
+- uses: nebulab/lighthouse-ci-action@v1
   with:
     store: ${{ secrets.SHOP_STORE }}
     client_id: ${{ secrets.SHOP_CLIENT_ID }}
@@ -74,7 +76,7 @@ Tokens are fetched automatically at the start of each action run and are valid f
    - `SHOP_STORE`: Shopify store `<store>.myshopify.com` URL
 
 ```yml
-- uses: shopify/lighthouse-ci-action@v1
+- uses: nebulab/lighthouse-ci-action@v1
   with:
     store: ${{ secrets.SHOP_STORE }}
     access_token: ${{ secrets.SHOP_ACCESS_TOKEN }}
@@ -82,7 +84,7 @@ Tokens are fetched automatically at the start of each action run and are valid f
 
 ## Configuration
 
-The `shopify/lighthouse-ci-action` accepts the following arguments:
+The `nebulab/lighthouse-ci-action` accepts the following arguments:
 
 **Authentication (one method required):**
 * `client_id` - Client ID for a Dev Dashboard app (use with `client_secret`)
