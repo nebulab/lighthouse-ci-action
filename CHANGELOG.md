@@ -1,3 +1,12 @@
+v1.5.0 / 2026-12-18
+==================
+
+  * Run on Node 22 and install the latest Shopify CLI
+  * Support the `theme push --json` output of Shopify CLI 5, as well as older versions
+  * Stop with a clear error when `theme push` reports no theme
+  * Delete the development theme at the end of the run
+  * No longer install the deprecated `@shopify/theme` package
+
 
 v1.2.1 / 2024-01-08
 ==================
