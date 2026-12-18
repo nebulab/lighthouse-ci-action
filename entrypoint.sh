@@ -143,7 +143,7 @@ cleanup() {
       || log "Could not delete the development theme"
   fi
   if [[ -n "${theme_push_started:-}" ]]; then
-    shopify logout || true
+    shopify auth logout || true
   fi
 
   if [[ -f "lighthouserc.yml" ]]; then
@@ -218,7 +218,17 @@ fi
 
 theme_push_log="$(mktemp)"
 theme_push_started=1
-shopify theme push --development --json --path $theme_root > "$theme_push_log" && cat "$theme_push_log"
+# Print the log whatever happens, since with --json the error can end up
+# there, and stop when the push fails instead of carrying on without a theme.
+set +e
+shopify theme push --development --json --path $theme_root > "$theme_push_log"
+theme_push_status="$?"
+set -e
+cat "$theme_push_log"
+if [[ $theme_push_status != '0' ]]; then
+  log "Error: shopify theme push failed with exit code $theme_push_status."
+  exit "$theme_push_status"
+fi
 # Shopify CLI 5 prints progress events before the result, and names the
 # preview link previewUrl (CLI 3 and 4 called it preview_url).
 push_result="$(jq -cs 'map(select(type == "object" and has("theme"))) | last' "$theme_push_log")"
