@@ -1,3 +1,9 @@
+v1.5.1 / 2026-12-18
+==================
+
+  * Show the output of `theme push` when it fails, and stop the run there
+  * Log out with `shopify auth logout`, which Shopify CLI 5 requires
+
 v1.5.0 / 2026-12-18
 ==================
 
