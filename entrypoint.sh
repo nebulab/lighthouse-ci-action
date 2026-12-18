@@ -130,10 +130,20 @@ fetch_access_token() {
 }
 
 cleanup() {
-  if [[ -n "${theme+x}" ]]; then
+  # Delete the development theme this run created, by ID when the push
+  # reported one. A failed deletion is logged without hiding the run's
+  # own exit code.
+  if [[ -n "${preview_id:-}" ]]; then
     step "Disposing development theme"
-    shopify theme delete -d -f
-    shopify logout
+    shopify theme delete --theme "$preview_id" --force \
+      || log "Could not delete development theme $preview_id"
+  elif [[ -n "${theme_push_started:-}" ]]; then
+    step "Disposing development theme"
+    shopify theme delete --development --force \
+      || log "Could not delete the development theme"
+  fi
+  if [[ -n "${theme_push_started:-}" ]]; then
+    shopify logout || true
   fi
 
   if [[ -f "lighthouserc.yml" ]]; then
@@ -207,6 +217,7 @@ if [[ -n "${SHOP_PULL_THEME+x}" ]]; then
 fi
 
 theme_push_log="$(mktemp)"
+theme_push_started=1
 shopify theme push --development --json --path $theme_root > "$theme_push_log" && cat "$theme_push_log"
 # Shopify CLI 5 prints progress events before the result, and names the
 # preview link previewUrl (CLI 3 and 4 called it preview_url).
